@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#02175f">
+<title>浦添 URASOE ｜ 縦スクロール弾幕シューティング</title>
+<link rel="stylesheet" href="game.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" xmlns="http://www.w3.org/2000/svg">
+<symbol id="speaker" viewBox="0 0 24 24"><path fill="currentColor" d="M2 8h5l6-5v18l-6-5H2Z"/><path class="waves" d="M16 8q4 4 0 8M19 5q7 7 0 14" fill="none" stroke="currentColor" stroke-width="2.2"/><path class="mute" d="m16 9 6 6m-6 0 6-6" fill="none" stroke="currentColor" stroke-width="2.4"/></symbol>
+</svg>
+<main id="home">
+<div class="art"></div><div class="shade"></div><div class="lines"></div>
+<header>
+<div class="record">
+<svg viewBox="0 0 20 18" fill="#ffdc47"><path d="M4 1h12v2h4v5h-2v2h-3v1h-2v1h-2v3h4v2H5v-2h4v-3H7v-1H5v-1H2V8H0V3h4Zm0 4H2v3h2Zm12 0v3h2V5Z" fill-rule="evenodd"/><path fill="#fff9bf" d="M6 2h2v6H6Z"/><path fill="#fc941c" d="M13 2h2v6h-2ZM5 16h10v1H5Z"/></svg>
+<div><span>HI-SCORE</span><strong id="best">00000000</strong></div></div>
+<div class="tools"><button class="sound" aria-label="効果音"><svg><use href="#speaker"/></svg></button><button id="help"><b>?</b>遊び方</button></div>
+</header>
+<section class="menu">
+<h1><img src="logo.svg?v=urasoe" alt="浦添 URASOE"></h1>
+<div class="choices">
+<div class="rule">難易度</div>
+<div class="difficulties" role="group" aria-label="難易度"><button>EASY</button><button aria-pressed="true">NORMAL</button><button>HARD</button></div>
+<button class="primary" id="start"><svg viewBox="0 0 18 18" fill="currentColor"><path d="M2 1h3v2h3v2h3v2h3v1h2v2h-2v1h-3v2H8v2H5v2H2Z"/></svg>ゲームスタート</button>
+</div>
+</section></main>
+<section id="play" hidden>
+<div id="machine">
+<div class="hud"><div><small>SCORE</small><strong id="points">00000000</strong></div><div class="life"><small id="mode">NORMAL</small><span id="lives"></span></div><button class="sound" aria-label="効果音"><svg><use href="#speaker"/></svg></button><button id="pause" aria-label="一時停止"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M5 4h5v16H5ZM14 4h5v16h-5Z"/></svg></button></div>
+<canvas id="field" width="768" height="1280" aria-label="浦添 プレイ画面"></canvas>
+<div class="deck"><button id="weapon"><em>拡散ショット</em><small>切替 <kbd>Z</kbd></small></button><button id="hyper"><i></i><em>ハイパー</em><small id="power">0%</small></button><button id="bomb"><em>ボム × 3</em><small>弾消し <kbd>X</kbd></small></button></div>
+</div></section>
+<dialog id="overlay"><div id="panel"></div></dialog>
+<script src="game.js"></script>
+</body></html>
